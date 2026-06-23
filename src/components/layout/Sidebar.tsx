@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               Upgrade Now
             </Button>
           </div>
-          <p className="text-center text-xs text-slate-400 mt-4">© 2024 FinTrack</p>
+          <p className="text-center text-xs text-slate-400 mt-4">© FinTrack</p>
         </div>
       </aside>
     </>
