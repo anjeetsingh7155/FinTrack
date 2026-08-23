@@ -2,6 +2,16 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-teal-600: #0d9488;
+  --color-teal-500: #14b8a6;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+}
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
@@ -17,22 +27,21 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-indigo-500 ring-offset-2;
+    @apply outline-none ring-2 ring-teal-500 ring-offset-2;
   }
 
-  /* Scrollbar */
+  /* Custom Scrollbar */
   ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-teal-500/50;
   }
 
-  /* Safe area for mobile bottom nav */
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom);
   }

@@ -1,61 +1,84 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { useTheme } from './hooks/useTheme';
 import { Sidebar } from './components/layout/Sidebar';
 import { Navbar } from './components/layout/Navbar';
-import { MobileNav } from './components/layout/MobileNav';
+import { Auth } from './pages/Auth';
 import { Dashboard } from './pages/Dashboard';
-import { useTheme } from './hooks/useTheme';
+import { ExpenseHistory } from './pages/ExpenseHistory';
+import { Profile } from './pages/Profile';
+import { Wallet } from 'lucide-react';
 
-export default function App() {
+const MainApp: React.FC = () => {
+  const { user, loading } = useAuth();
   const { isDark, toggleTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [addExpenseOpen, setAddExpenseOpen] = useState(false);
 
-  // Placeholder for non-dashboard pages
-  const renderPage = () => {
-    if (activeTab === 'dashboard') {
-      return <Dashboard key={String(addExpenseOpen)} />;
-    }
+  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [addExpenseModalOpen, setAddExpenseModalOpen] = useState(false);
+
+  if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center p-8">
-        <div className="text-center">
-          <p className="text-4xl mb-3">🚧</p>
-          <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-300 capitalize">
-            {activeTab}
-          </h2>
-          <p className="text-sm text-slate-400 mt-1">This page is coming soon.</p>
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900">
+        <div className="flex flex-col items-center gap-2">
+          <div className="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center animate-bounce text-white">
+            <Wallet size={20} />
+          </div>
+          <p className="text-sm text-slate-500">Loading...</p>
         </div>
       </div>
     );
+  }
+
+  if (!user) {
+    return <Auth />;
+  }
+
+  const renderPage = () => {
+    switch (activeTab) {
+      case 'dashboard':
+        return (
+          <Dashboard
+            addModalOpen={addExpenseModalOpen}
+            onCloseAddModal={() => setAddExpenseModalOpen(false)}
+            onOpenAddModal={() => setAddExpenseModalOpen(true)}
+            onNavigateToHistory={() => setActiveTab('history')}
+          />
+        );
+      case 'history':
+        return <ExpenseHistory onOpenAddModal={() => setAddExpenseModalOpen(true)} />;
+      case 'profile':
+        return <Profile />;
+      default:
+        return (
+          <Dashboard
+            addModalOpen={addExpenseModalOpen}
+            onCloseAddModal={() => setAddExpenseModalOpen(false)}
+            onOpenAddModal={() => setAddExpenseModalOpen(true)}
+            onNavigateToHistory={() => setActiveTab('history')}
+          />
+        );
+    }
   };
 
   return (
     <div className="flex h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden">
-      {/* Sidebar */}
-      <Sidebar
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
-
-      {/* Main content */}
+      <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Navbar
           isDark={isDark}
           onToggleTheme={toggleTheme}
-          onMenuToggle={() => setSidebarOpen(true)}
+          onNavigateToProfile={() => setActiveTab('profile')}
         />
-
         {renderPage()}
-
-        {/* Mobile bottom nav */}
-        <MobileNav
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          onAddExpense={() => setAddExpenseOpen((v) => !v)}
-        />
       </div>
     </div>
+  );
+};
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <MainApp />
+    </AuthProvider>
   );
 }

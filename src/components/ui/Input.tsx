@@ -23,7 +23,7 @@ export const Input: React.FC<InputProps> = ({ label, error, className = '', id, 
         className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white dark:bg-slate-800
           text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500
           border-slate-200 dark:border-slate-700
-          focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+          focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent
           transition-all duration-200 ${error ? 'border-rose-400 focus:ring-rose-400' : ''} ${className}`}
         {...props}
       />
