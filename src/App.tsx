@@ -67,7 +67,6 @@ const MainApp: React.FC = () => {
         <Navbar
           isDark={isDark}
           onToggleTheme={toggleTheme}
-          onNavigateToProfile={() => setActiveTab('profile')}
         />
         {renderPage()}
       </div>

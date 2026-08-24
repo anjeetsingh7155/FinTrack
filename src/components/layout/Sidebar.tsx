@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  LayoutDashboard,
-  History,
-  User,
-  LogOut,
-  Wallet,
-} from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { LayoutDashboard, History, User, Wallet } from 'lucide-react';
 
 interface NavItem {
   id: string;
@@ -25,21 +18,7 @@ interface SidebarProps {
   onTabChange: (tab: string) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({
-  activeTab,
-  onTabChange,
-}) => {
-  const { user, logout } = useAuth();
-
-  const getInitials = (name?: string) => {
-    if (!name) return 'U';
-    return name
-      .split(' ')
-      .map((n) => n[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2);
-  };
+export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
 
   return (
     <aside
@@ -82,37 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         })}
       </nav>
 
-      {/* User Footer Profile & Logout */}
-      <div className="p-4 border-t border-slate-100 dark:border-slate-800">
-        <div className="flex items-center justify-between gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-          <div
-            onClick={() => onTabChange('profile')}
-            className="flex items-center gap-2.5 overflow-hidden cursor-pointer flex-1"
-          >
-            <div className="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-              {getInitials(user?.name)}
-            </div>
-            <div className="truncate">
-              <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
-                {user?.name || 'User'}
-              </p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                {user?.email || ''}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={logout}
-            title="Log out"
-            className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg transition-colors cursor-pointer"
-          >
-            <LogOut size={16} />
-          </button>
-        </div>
-        <p className="text-center text-[11px] text-slate-400 dark:text-slate-500 mt-3">
-          FinTrack © Simple Expense Tracker
-        </p>
-      </div>
+
     </aside>
   );
 };

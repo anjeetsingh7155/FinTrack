@@ -26,7 +26,7 @@ export const ExpenseHistory: React.FC<{ onOpenAddModal: () => void }> = ({ onOpe
   // Filters
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [sortBy, setSortBy] = useState<'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc'>('date-desc');
+
 
   // Edit Modal State
   const [editingExpense, setEditingExpense] = useState<BackendExpense | null>(null);
@@ -109,7 +109,6 @@ export const ExpenseHistory: React.FC<{ onOpenAddModal: () => void }> = ({ onOpe
     }
   };
 
-  // Process & Sort Expenses locally
   const processedExpenses = [...expenses]
     .filter((exp) => {
       if (!searchTerm.trim()) return true;
@@ -119,13 +118,7 @@ export const ExpenseHistory: React.FC<{ onOpenAddModal: () => void }> = ({ onOpe
         (exp.notes && exp.notes.toLowerCase().includes(term))
       );
     })
-    .sort((a, b) => {
-      if (sortBy === 'date-desc') return new Date(b.date).getTime() - new Date(a.date).getTime();
-      if (sortBy === 'date-asc') return new Date(a.date).getTime() - new Date(b.date).getTime();
-      if (sortBy === 'amount-desc') return b.amount - a.amount;
-      if (sortBy === 'amount-asc') return a.amount - b.amount;
-      return 0;
-    });
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const totalFilteredAmount = processedExpenses.reduce((sum, item) => sum + item.amount, 0);
 
@@ -152,11 +145,10 @@ export const ExpenseHistory: React.FC<{ onOpenAddModal: () => void }> = ({ onOpe
           </div>
         </div>
 
-        {/* Filter Bar Card */}
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-4 md:p-5 border border-slate-100 dark:border-slate-700/60 shadow-sm space-y-4">
           <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             {/* Search Input */}
-            <div className="sm:col-span-5 relative">
+            <div className="sm:col-span-7 relative">
               <Search
                 size={16}
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
@@ -171,7 +163,7 @@ export const ExpenseHistory: React.FC<{ onOpenAddModal: () => void }> = ({ onOpe
             </div>
 
             {/* Category Select */}
-            <div className="sm:col-span-4 flex items-center gap-2">
+            <div className="sm:col-span-5 flex items-center gap-2">
               <Filter size={16} className="text-slate-400 shrink-0" />
               <select
                 value={selectedCategory}
@@ -184,20 +176,6 @@ export const ExpenseHistory: React.FC<{ onOpenAddModal: () => void }> = ({ onOpe
                     {cat}
                   </option>
                 ))}
-              </select>
-            </div>
-
-            {/* Sort Select */}
-            <div className="sm:col-span-3">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:outline-none"
-              >
-                <option value="date-desc">Newest First</option>
-                <option value="date-asc">Oldest First</option>
-                <option value="amount-desc">Highest Amount</option>
-                <option value="amount-asc">Lowest Amount</option>
               </select>
             </div>
           </form>
